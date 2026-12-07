@@ -1,6 +1,26 @@
-<div>
-  <p>{{ count() }} * 2 = {{ doubleCount() }}</p>
-  <button (click)="increment()">Increment</button>
-</div>
+@if (meal() === 'burger') {
+  <p>You selected a burger!</p>
+} @else if (meal() === 'pizza') {
+  <p>You selected a pizza!</p>
+} @else {
+  <p>Please select a meal.</p>
+}
+
+@for (item of ShoppingList; track $index) {
+  <p>{{ item }}</p>
+}
+
+@switch (user.role) {
+  @case ('user') {
+    <p>Welcome, {{ user.name }}</p>
+  }
+  @case ('moderator')
+  @case ('admin') {
+    <p>Welcome</p>
+  }
+  @default {
+    <p>Welcome, guest!</p>
+  }
+}
 
 <router-outlet />

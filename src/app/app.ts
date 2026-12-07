@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core'
+import { Component, signal } from '@angular/core'
 import { RouterOutlet } from '@angular/router'
 
 @Component({
@@ -7,11 +7,13 @@ import { RouterOutlet } from '@angular/router'
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
-  count = signal(0)
-  doubleCount = computed(() => this.count() * 2)
+export default class App {
+  meal = signal('burger')
 
-  increment() {
-    this.count.update((count) => count + 1)
+  ShoppingList = ['Milk', 'Eggs', 'Bread']
+
+  user = {
+    role: 'admin',
+    name: 'Oswin',
   }
 }
