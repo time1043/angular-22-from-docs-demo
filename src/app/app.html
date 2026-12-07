@@ -1,6 +1,8 @@
-<div>
-  <p>{{ count() }} * 2 = {{ doubleCount() }}</p>
-  <button (click)="increment()">Increment</button>
-</div>
+<input [value]="searchTerm()" (input)="searchTerm.set($event.target.value)" />
+<ul>
+  @for (item of filteredItems(); track $index) {
+    <li>{{ item }}</li>
+  }
+</ul>
 
 <router-outlet />

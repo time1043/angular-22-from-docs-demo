@@ -8,10 +8,23 @@ import { RouterOutlet } from '@angular/router'
   templateUrl: './app.html',
 })
 export class App {
-  count = signal(0)
-  doubleCount = computed(() => this.count() * 2)
+  // Source signals for state.
+  items = signal([
+    'Apple',
+    'Apricot',
+    'Avocado',
+    'Banana',
+    'Blueberry',
+    'Cherry',
+    'Date',
+    'Dragonfruit',
+  ])
+  searchTerm = signal('')
 
-  increment() {
-    this.count.update((count) => count + 1)
-  }
+  // A computed signal that derives the filtered list.
+  // It automatically re-runs when a dependency changes.
+  filteredItems = computed(() => {
+    const lowerCaseSearchTerm = this.searchTerm().toLowerCase()
+    return this.items().filter((item) => item.toLowerCase().includes(lowerCaseSearchTerm))
+  })
 }
