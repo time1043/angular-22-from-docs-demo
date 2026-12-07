@@ -1,12 +1,12 @@
 <section>
   <h2>Data visualization</h2>
-  @defer (on interaction) {
-    <app-data-visualization [data]="dataSet" />
-  } @placeholder {
-    <button type="button">start</button>
-  } @loading (minimum 3s) {
-    <p>loading ...</p>
-  } @error {
-    <p>error</p>
+  @defer {
+    @if (dataSet.error()) {
+      <p>error</p>
+    } @else if (dataSet.hasValue()) {
+      <app-data-visualization [data]="dataSet.value()" />
+    } @else if (dataSet.isLoading()) {
+      <p>loading ...</p>
+    }
   }
 </section>

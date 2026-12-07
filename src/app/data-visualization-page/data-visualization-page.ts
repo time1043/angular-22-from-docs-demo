@@ -1,6 +1,6 @@
-import { Component, inject } from '@angular/core'
-import { DataVisualization } from '../data-visualization/data-visualization'
+import { Component, inject, resource } from '@angular/core'
 import { DataService } from '../data-service'
+import { DataVisualization } from '../data-visualization/data-visualization'
 
 @Component({
   imports: [DataVisualization],
@@ -10,5 +10,7 @@ import { DataService } from '../data-service'
 })
 export class DataVisualizationPage {
   dataService = inject(DataService)
-  dataSet = this.dataService.getData()
+  dataSet = resource({
+    loader: () => this.dataService.getData(),
+  })
 }
