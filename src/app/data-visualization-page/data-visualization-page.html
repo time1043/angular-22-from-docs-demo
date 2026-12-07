@@ -1,7 +1,12 @@
 <section>
   <h2>Data visualization</h2>
-  @defer {
-    <!-- lazy loading a heavy component -->
+  @defer (on interaction) {
     <app-data-visualization [data]="dataSet" />
+  } @placeholder {
+    <button type="button">start</button>
+  } @loading (minimum 3s) {
+    <p>loading ...</p>
+  } @error {
+    <p>error</p>
   }
 </section>
